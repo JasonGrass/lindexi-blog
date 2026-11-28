@@ -51,4 +51,4 @@ done
 
 echo "====================================="
 
-yarn migrate
+npm run migrate

@@ -4,5 +4,5 @@
 
 ## TODO
 
-[utterances](https://utteranc.es/ )
-[How To Integrate Utterances With Astro - Vincent Taneri](https://vitaneri.com/posts/how-to-integrate-utterances-with-astro )
+[utterances](https://utteranc.es/)
+[How To Integrate Utterances With Astro - Vincent Taneri](https://vitaneri.com/posts/how-to-integrate-utterances-with-astro)

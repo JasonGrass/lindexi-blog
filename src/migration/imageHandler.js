@@ -1,10 +1,9 @@
+const { createHash } = require("node:crypto");
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
-const cryptoJS = require("crypto-js");
 
 async function processImage(folder, content) {
-  // deleteFilesWithPercentSign(folder);
   return await processMarkdown(folder, content);
 }
 
@@ -169,7 +168,7 @@ function truncateFileName(fileName) {
     return fileName;
   }
 
-  const md5 = cryptoJS.MD5(fileName).toString();
+  const md5 = createHash("md5").update(fileName).digest("hex");
   const suffix = `modify-${md5}`;
 
   // 找到最后一个点的位置，用于分割文件名和后缀
@@ -193,58 +192,6 @@ function truncateFileName(fileName) {
 
   // 合并截断后的文件名、日期字符串和后缀
   return `${truncatedName}-${suffix}${extension}`;
-}
-
-// 删除文件名中有 % 的文件
-function deleteFilesWithPercentSign(dirPath) {
-  const imageFolder = path.join(dirPath, "images");
-
-  // 读取目录内容
-  fs.readdir(imageFolder, (err, files) => {
-    if (err) {
-      console.error(`读取目录时出错: ${err}`);
-      return;
-    }
-
-    files.forEach(file => {
-      const filePath = path.join(imageFolder, file);
-      let filePath2 = "";
-      try {
-        filePath2 = path.join(imageFolder, decodeURIComponent(file));
-      } catch (decodeErr) {
-        console.warn(file);
-        console.error(decodeErr);
-      }
-
-      // 获取文件信息
-      fs.stat(filePath, (err, stats) => {
-        if (err) {
-          console.error(`无法获取文件信息: ${err}`);
-          return;
-        }
-
-        if (stats.isFile() && file.includes("%")) {
-          // 删除包含百分号的文件
-          fs.unlink(filePath, err => {
-            if (err) {
-              console.error(`删除文件时出错: ${err}  ${filePath}`);
-            } else {
-              console.log(`已删除文件: ${filePath}`);
-            }
-          });
-
-          // 删除包含百分号的文件
-          fs.unlink(filePath2, err => {
-            if (err) {
-              console.error(`删除文件时出错: ${err}  ${filePath}`);
-            } else {
-              console.log(`已删除文件: ${filePath2}`);
-            }
-          });
-        }
-      });
-    });
-  });
 }
 
 module.exports = {

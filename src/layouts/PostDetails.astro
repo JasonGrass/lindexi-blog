@@ -4,9 +4,8 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Tag from "@components/Tag.astro";
 import Datetime from "@components/Datetime";
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import { slugifyStr } from "@utils/slugify";
-import ShareLinks from "@components/ShareLinks.astro";
 import { SITE } from "@config";
 import Comments from "@components/Comment";
 
@@ -27,7 +26,7 @@ const {
   tags,
 } = post.data;
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const ogUrl = new URL(
@@ -46,11 +45,14 @@ const layoutProps = {
   scrollSmooth: true,
 };
 
-const url =  Astro.url.href;
+const url = Astro.url.href;
 
-let refUrl = url.replace("https://blog.lindexi.com/posts","http://blog.lindexi.com/post")
-if(refUrl.endsWith("/")){
-  refUrl = refUrl.substring(0, refUrl.length-1)
+let refUrl = url.replace(
+  "https://blog.lindexi.com/posts",
+  "http://blog.lindexi.com/post"
+);
+if (refUrl.endsWith("/")) {
+  refUrl = refUrl.substring(0, refUrl.length - 1);
 }
 ---
 
@@ -62,15 +64,16 @@ if(refUrl.endsWith("/")){
       class="focus-outline mb-2 mt-8 flex hover:opacity-75"
       onclick="(() => (history.length === 1) ? window.location = '/' : history.back())()"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-        ><path
-          d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-        ></path>
-      </svg><span>Go back</span>
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"></path>
+      </svg>
+      <span>Go back</span>
     </button>
   </div>
   <main id="main-content">
-    <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
+    <h1 transition:name={slugifyStr(title)} class="post-title">
+      {title}
+    </h1>
     <Datetime
       pubDatetime={pubDatetime}
       modDatetime={modDatetime}
@@ -80,33 +83,55 @@ if(refUrl.endsWith("/")){
     <article id="article" class="prose mx-auto mt-8 max-w-6xl">
       <Content />
 
-      <hr/>
+      <hr />
 
       <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">
-        <img alt="知识共享许可协议" style="border-width:0" src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" />
+        <img
+          alt="知识共享许可协议"
+          style="border-width:0"
+          src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
+        />
       </a>
-      <p>原文链接: <a href={refUrl} target="_blank" rel="nofollow noopener noreferrer">{refUrl}</a></p>
       <p>
-        本作品采用 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="nofollow noopener noreferrer"> 知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议 </a> 进行许可。
-        欢迎转载、使用、重新发布，但务必保留文章署名 <a href="https://blog.lindexi.com" target="_blank">林德熙</a> (包含链接: https://blog.lindexi.com )，不得用于商业目的，基于本文修改后的作品务必以相同的许可发布。如有任何疑问，请与我 <a href="mailto:lindexi_gd@163.com">联系</a>。  
+        原文链接:{" "}
+        <a href={refUrl} target="_blank" rel="nofollow noopener noreferrer">
+          {refUrl}
+        </a>
+      </p>
+      <p>
+        本作品采用{" "}
+        <a
+          rel="license"
+          href="http://creativecommons.org/licenses/by-nc-sa/4.0/"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+        >
+          {" "}
+          知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议{" "}
+        </a>{" "}
+        进行许可。 欢迎转载、使用、重新发布，但务必保留文章署名{" "}
+        <a href="https://blog.lindexi.com" target="_blank">
+          林德熙
+        </a>{" "}
+        (包含链接: https://blog.lindexi.com
+        )，不得用于商业目的，基于本文修改后的作品务必以相同的许可发布。如有任何疑问，请与我{" "}
+        <a href="mailto:lindexi_gd@163.com">联系</a>。
       </p>
     </article>
 
     <ul class="my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} />)}
+      {tags.map(tag => (
+        <Tag tag={slugifyStr(tag)} />
+      ))}
     </ul>
 
-    <div
-      class="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row-reverse sm:items-end sm:gap-4"
-    >
+    <div class="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row-reverse sm:items-end sm:gap-4">
       <button
         id="back-to-top"
         class="focus-outline whitespace-nowrap py-1 hover:opacity-75"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="rotate-90">
-          <path
-            d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-          ></path>
+          <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"></path>
         </svg>
         <span>Back to Top</span>
       </button>
@@ -114,13 +139,14 @@ if(refUrl.endsWith("/")){
       <!-- <ShareLinks /> -->
     </div>
 
-    <Comments client:only="react"></Comments>
-
+    <Comments client:only="react" />
   </main>
   <Footer />
 </Layout>
 
 <style>
+  @reference "../styles/base.css";
+
   main {
     @apply mx-auto w-full max-w-6xl px-4 pb-12;
   }

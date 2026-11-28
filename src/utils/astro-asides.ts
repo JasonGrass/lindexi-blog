@@ -1,6 +1,4 @@
-import type { AstroIntegration } from "astro";
 import type * as mdast from "mdast";
-import remarkDirective from "remark-directive";
 import type * as unified from "unified";
 import { remove } from "unist-util-remove";
 import { visit } from "unist-util-visit";
@@ -26,7 +24,7 @@ export function makeComponentNode(
     name,
     attributes: Object.entries(attributes)
       // Filter out non-truthy attributes to avoid empty attrs being parsed as `true`.
-      .filter(([_k, v]) => v !== false && Boolean(v))
+      .filter(([, value]) => Boolean(value))
       .map(([name, value]) => ({
         type: "mdxJsxAttribute",
         name,
@@ -36,12 +34,12 @@ export function makeComponentNode(
   };
 }
 
-function remarkAsides(): unified.Plugin<[], mdast.Root> {
+export const remarkAsides: unified.Plugin<[], mdast.Root> = () => {
   const variants = new Set(["note", "tip", "caution", "danger"]);
 
   const transformer: unified.Transformer<mdast.Root> = tree => {
     visit(tree, (node: any, index, parent) => {
-      if (!parent || index === null || node.type !== "containerDirective")
+      if (!parent || index === undefined || node.type !== "containerDirective")
         return;
       const type = node.name;
       if (!variants.has(type)) return;
@@ -64,22 +62,5 @@ function remarkAsides(): unified.Plugin<[], mdast.Root> {
     });
   };
 
-  return function attacher() {
-    return transformer;
-  };
-}
-
-export function astroAsides(): AstroIntegration {
-  return {
-    name: "@astrojs/asides",
-    hooks: {
-      "astro:config:setup": ({ updateConfig }) => {
-        updateConfig({
-          markdown: {
-            remarkPlugins: [remarkDirective, remarkAsides()],
-          },
-        });
-      },
-    },
-  };
-}
+  return transformer;
+};

@@ -1,7 +1,5 @@
 import * as React from "react";
 
-const id = "inject-comments";
-
 // 获取 localStorage 中 theme 的值
 function getSavedTheme(): string {
   const theme = window.localStorage.getItem("theme");
@@ -90,7 +88,7 @@ const Comments = () => {
   return null;
 
   // return (
-  //   <div id={id} className="w-full">
+  //   <div id="inject-comments" className="w-full">
   //     {mounted ? <div id="utterances-container"></div> : null}
   //   </div>
   // );

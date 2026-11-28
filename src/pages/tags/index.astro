@@ -6,7 +6,7 @@ import Main from "@layouts/Main.astro";
 import Tag from "@components/Tag.astro";
 import getUniqueTags from "@utils/getUniqueTags";
 import { SITE } from "@config";
-import getMyBlogCollection from '@utils/getMyBlogCollection'
+import getMyBlogCollection from "@utils/getMyBlogCollection";
 
 const posts = await getMyBlogCollection();
 
@@ -17,7 +17,9 @@ let tags = getUniqueTags(posts);
   <Header activeNav="tags" />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
     <ul>
-      {tags.map(({ tag }) => <Tag {tag} size="lg" />)}
+      {tags.map(({ tag }) => (
+        <Tag {tag} size="lg" />
+      ))}
     </ul>
   </Main>
   <Footer />

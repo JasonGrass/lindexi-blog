@@ -3,7 +3,7 @@ import TagPosts from "@layouts/TagPosts.astro";
 import getPostsByTag from "@utils/getPostsByTag";
 import getPagination from "@utils/getPagination";
 import getUniqueTags from "@utils/getUniqueTags";
-import getMyBlogCollection from '@utils/getMyBlogCollection'
+import getMyBlogCollection from "@utils/getMyBlogCollection";
 
 export async function getStaticPaths() {
   const posts = await getMyBlogCollection();

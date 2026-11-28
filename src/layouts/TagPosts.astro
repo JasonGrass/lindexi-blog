@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry } from "astro:content";
+import type { BlogPost } from "@utils/getMyBlogCollection";
 import Layout from "@layouts/Layout.astro";
 import Main from "@layouts/Main.astro";
 import Header from "@components/Header.astro";
@@ -11,7 +11,7 @@ import { SITE } from "@config";
 export interface Props {
   currentPage: number;
   totalPages: number;
-  paginatedPosts: CollectionEntry<"blog">[];
+  paginatedPosts: BlogPost[];
   tag: string;
   tagName: string;
 }
@@ -28,11 +28,9 @@ const { currentPage, totalPages, paginatedPosts, tag, tagName } = Astro.props;
   >
     <h1 slot="title" transition:name={tag}>{`Tag:${tag}`}</h1>
     <ul>
-      {
-        paginatedPosts.map(({ data, slug }) => (
-          <Card href={`/posts/${slug}/`} frontmatter={data} />
-        ))
-      }
+      {paginatedPosts.map(({ data, slug }) => (
+        <Card href={`/posts/${slug}/`} frontmatter={data} />
+      ))}
     </ul>
   </Main>
 

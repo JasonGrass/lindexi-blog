@@ -1,7 +1,6 @@
 const fs = require("fs");
-const fsPromise = require("fs").promises;
 const path = require("path");
-const simpleGit = require("simple-git");
+const { simpleGit } = require("simple-git");
 const imageHandler = require("./imageHandler");
 const siteHandler = require("./siteHandler");
 const repeatBlogHandler = require("./repeatBlogRemove");
@@ -32,21 +31,6 @@ if (!fs.existsSync(targetDir)) {
   fs.mkdirSync(targetDir);
 }
 
-async function removeDirContents(dirPath) {
-  const entries = await fsPromise.readdir(dirPath, { withFileTypes: true });
-
-  for (const entry of entries) {
-    const fullPath = path.join(dirPath, entry.name);
-
-    if (entry.isDirectory()) {
-      await removeDirContents(fullPath); // 递归删除子目录
-      await fsPromise.rmdir(fullPath); // 删除空目录
-    } else {
-      await fsPromise.unlink(fullPath); // 删除文件
-    }
-  }
-}
-
 async function getBlogHeaderContent(content) {
   const regex = /^---\s*\n\s*([\s\S]*?)\s*\n\s*---/;
   const match = content.match(regex);
@@ -60,15 +44,9 @@ async function getBlogHeaderContent(content) {
 }
 
 async function getBlogTitle(filename, headerContent) {
-  let title = "";
   const titleMatch = headerContent.match(/title:(.+)/);
-  if (titleMatch) {
-    title = titleMatch[1].trim();
-  } else {
-    title = filename;
-  }
-  title = title.replace(/\[/g, "【").replace(/\]/g, "]");
-  return title;
+  const title = titleMatch ? titleMatch[1].trim() : filename;
+  return title.replace(/\[/g, "【");
 }
 
 function tryFixDateTime(datetimeStr) {
@@ -226,9 +204,6 @@ ${content}`;
 }
 
 (async () => {
-  // 删除全部的博客和图片
-  // await removeDirContents(targetDir);
-
   const files = await fs.readdirSync(sourceBlogDir);
 
   for (let i = 0; i < files.length; i++) {
