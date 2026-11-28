@@ -219,7 +219,9 @@ if (refUrl.endsWith("/")) {
    * allowing users to copy code easily. */
   function attachCopyButtons() {
     let copyButtonLabel = "Copy";
-    let codeBlocks = Array.from(document.querySelectorAll("pre"));
+    let codeBlocks = Array.from(
+      document.querySelectorAll("pre:not(.expressive-code pre)")
+    );
 
     for (let codeBlock of codeBlocks) {
       let wrapper = document.createElement("div");
