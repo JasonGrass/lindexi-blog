@@ -1,7 +1,7 @@
 ---
 title: "WPF 和 Avalonia 在 XAML 里给字典填充值的简单写法"
-pubDatetime: 2026-11-23 12:37:39
-modDatetime: 2026-11-23 12:37:33
+pubDatetime: 2026-11-23 23:14:40
+modDatetime: 2026-11-23 23:14:40
 slug: WPF-和-Avalonia-在-XAML-里给字典填充值的简单写法
 description: "WPF 和 Avalonia 在 XAML 里给字典填充值的简单写法"
 tags:
@@ -16,6 +16,8 @@ tags:
 
 <!--more-->
 
+
+<!-- CreateTime:2026/11/24 07:14:40 -->
 
 <!-- 发布 -->
 <!-- 博客 -->
