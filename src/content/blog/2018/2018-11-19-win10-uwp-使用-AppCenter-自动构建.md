@@ -1,7 +1,7 @@
 ---
 title: "win10 uwp 使用 AppCenter 自动构建"
 pubDatetime: 2018-11-19 07:29:34
-modDatetime: 2024-08-06 12:43:36
+modDatetime: 2026-12-03 06:30:10
 slug: win10-uwp-使用-AppCenter-自动构建
 description: "win10 uwp 使用 AppCenter 自动构建"
 tags:
@@ -22,6 +22,8 @@ tags:
 <!-- CreateTime:2018/11/19 15:29:34 -->
 
 <!-- 标签：uwp,DevOps,AzureDevOps -->
+
+现在这个 appcenter 已经停用了，本文内容已失效
 
 首先打开 [https://appcenter.ms/](https://appcenter.ms/) 使用微软的账号或 github 账号登陆
 
