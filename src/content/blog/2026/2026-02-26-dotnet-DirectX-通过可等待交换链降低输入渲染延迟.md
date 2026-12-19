@@ -1,7 +1,7 @@
 ---
 title: "dotnet DirectX 通过可等待交换链降低输入渲染延迟"
 pubDatetime: 2026-02-25 23:13:28
-modDatetime: 2026-03-05 06:14:06
+modDatetime: 2026-12-18 01:32:00
 slug: dotnet-DirectX-通过可等待交换链降低输入渲染延迟
 description: "dotnet DirectX 通过可等待交换链降低输入渲染延迟"
 tags:
@@ -1337,3 +1337,7 @@ git pull origin db627230f9d565b3b6839a978582f872bcbacfd5
 ```
 
 获取代码之后，进入 DirectX/D2D/JecekelbereLaiwharhowhelli 文件夹，即可获取到源代码
+
+补充：
+
+在 VR 领域还有 Late Latching（延迟锁存 / 晚锁存） 的概念
